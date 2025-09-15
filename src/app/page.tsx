@@ -1,102 +1,170 @@
-import Image from "next/image";
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Search, FileText, TrendingUp, Clock, Building2 } from "lucide-react";
+import Link from "next/link";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function Home() {
+  const { t, isRTL } = useLanguage();
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border">
+        <div className="container mx-auto px-4 py-6">
+          <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <div className={`flex items-center ${isRTL ? 'space-x-reverse space-x-2' : 'space-x-2'}`}>
+              <FileText className="h-8 w-8 text-primary" />
+              <h1 className="text-2xl font-bold">tenders.fyi</h1>
+            </div>
+            <nav className={`hidden md:flex items-center ${isRTL ? 'space-x-reverse space-x-6' : 'space-x-6'}`}>
+              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+                {t('nav.features')}
+              </a>
+              <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors">
+                {t('nav.about')}
+              </a>
+              <Link href="/dashboard" className="text-muted-foreground hover:text-foreground transition-colors">
+                {t('nav.dashboard')}
+              </Link>
+              <LanguageSwitcher />
+              <Button variant="outline" size="sm">
+                {t('common.get_started')}
+              </Button>
+            </nav>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Hero Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h2 className={`text-4xl md:text-6xl font-bold mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('home.title')}
+          </h2>
+          <p className={`text-xl text-muted-foreground mb-8 max-w-2xl mx-auto ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('home.subtitle')}
+          </p>
+          <div className={`flex flex-col sm:flex-row gap-4 justify-center ${isRTL ? 'sm:flex-row-reverse' : ''}`}>
+            <Button size="lg" className="text-lg px-8">
+              <Search className={`h-5 w-5 ${isRTL ? 'ml-2' : 'mr-2'}`} />
+              {t('home.browse_tenders')}
+            </Button>
+            <Button variant="outline" size="lg" className="text-lg px-8">
+              {t('home.learn_more')}
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 px-4 bg-muted/30">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h3 className={`text-3xl font-bold mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>{t('home.why_choose')}</h3>
+            <p className={`text-muted-foreground max-w-2xl mx-auto ${isRTL ? 'text-right' : 'text-left'}`}>
+              {t('home.why_description')}
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card>
+              <CardHeader className={isRTL ? 'text-right' : 'text-left'}>
+                <TrendingUp className="h-8 w-8 text-primary mb-2" />
+                <CardTitle>{t('home.real_time')}</CardTitle>
+                <CardDescription>
+                  {t('home.real_time_desc')}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            
+            <Card>
+              <CardHeader className={isRTL ? 'text-right' : 'text-left'}>
+                <Search className="h-8 w-8 text-primary mb-2" />
+                <CardTitle>{t('home.smart_filtering')}</CardTitle>
+                <CardDescription>
+                  {t('home.smart_filtering_desc')}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            
+            <Card>
+              <CardHeader className={isRTL ? 'text-right' : 'text-left'}>
+                <Clock className="h-8 w-8 text-primary mb-2" />
+                <CardTitle>{t('home.deadline_tracking')}</CardTitle>
+                <CardDescription>
+                  {t('home.deadline_tracking_desc')}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            
+            <Card>
+              <CardHeader className={isRTL ? 'text-right' : 'text-left'}>
+                <Building2 className="h-8 w-8 text-primary mb-2" />
+                <CardTitle>{t('home.government_focus')}</CardTitle>
+                <CardDescription>
+                  {t('home.government_focus_desc')}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto max-w-4xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+              <div className="text-4xl font-bold text-primary mb-2">500+</div>
+              <div className="text-muted-foreground">{t('home.active_tenders')}</div>
+            </div>
+            <div>
+              <div className="text-4xl font-bold text-primary mb-2">50+</div>
+              <div className="text-muted-foreground">{t('home.government_entities')}</div>
+            </div>
+            <div>
+              <div className="text-4xl font-bold text-primary mb-2">24/7</div>
+              <div className="text-muted-foreground">{t('home.monitoring')}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-4 bg-muted/30">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h3 className={`text-3xl font-bold mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('home.about_title')}</h3>
+          <p className={`text-lg text-muted-foreground mb-8 ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('home.about_desc')}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Badge variant="secondary">{t('home.python_scraping')}</Badge>
+            <Badge variant="secondary">{t('home.real_time_updates')}</Badge>
+            <Badge variant="secondary">{t('home.smart_notifications')}</Badge>
+            <Badge variant="secondary">{t('home.advanced_search')}</Badge>
+            <Badge variant="secondary">{t('home.deadline_tracking_badge')}</Badge>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-12 px-4">
+        <div className="container mx-auto max-w-4xl text-center">
+          <div className={`flex items-center justify-center ${isRTL ? 'space-x-reverse space-x-2' : 'space-x-2'} mb-4`}>
+            <FileText className="h-6 w-6 text-primary" />
+            <span className="text-lg font-semibold">tenders.fyi</span>
+          </div>
+          <p className={`text-muted-foreground mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('home.footer_desc')}
+          </p>
+          <div className={`text-sm text-muted-foreground ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('home.copyright')}
+          </div>
+        </div>
       </footer>
     </div>
   );

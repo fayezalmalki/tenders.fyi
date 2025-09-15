@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Standard Next.js configuration
+  // Use npm run dev for standard webpack
+  // Use npm run dev:turbo for Turbopack (if needed)
 };
 
 export default nextConfig;

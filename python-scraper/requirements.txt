@@ -1,0 +1,29 @@
+# Python scraper dependencies for tenders.fyi
+# Core scraping dependencies
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+selenium>=4.15.0
+
+# Data processing
+pandas>=2.1.0
+numpy>=1.24.0
+openpyxl>=3.1.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# API integration
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
+
+# Utilities
+python-dotenv>=1.0.0
+schedule>=1.2.0
+loguru>=0.7.0
+
+# Concurrent processing (built-in module)
+
+# Date handling
+python-dateutil>=2.8.0
