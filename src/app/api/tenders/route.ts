@@ -71,29 +71,42 @@ export async function GET(request: Request) {
   const pythonData = await fetchFromPythonAPI(searchParams);
   
   if (pythonData) {
-    // Transform Python API data to match frontend expectations
+    // Check if we have real data or mock data
+    if (pythonData.source === "mock") {
+      // Railway API is returning mock data, use it directly
+      return NextResponse.json({
+        tenders: pythonData.tenders,
+        total: pythonData.total,
+        lastUpdated: pythonData.lastUpdated,
+        source: "railway_mock"
+      });
+    }
+    
+    // Transform real Python API data to match frontend expectations
     const transformedTenders = pythonData.tenders.map((tender: Record<string, unknown>) => ({
       id: tender.id,
-      title: tender.tender_name,
-      entity: tender.agency_name,
-      value: `${tender.financial_fees || 0} SAR`,
+      title: tender.tender_name || tender.title,
+      entity: tender.agency_name || tender.entity,
+      value: tender.financial_fees ? `${tender.financial_fees} SAR` : tender.value,
       deadline: tender.last_offer_presentation_date ? 
         new Date(tender.last_offer_presentation_date as string).toLocaleDateString('en-CA') : 
-        'N/A',
-      location: tender.branch_name,
-      sector: tender.tender_activity_name,
-      status: tender.expired ? "Expired" : "Active",
-      description: tender.tender_name,
-      requirements: "Check tender details",
-      contact: "Contact agency directly",
+        tender.deadline || 'N/A',
+      location: tender.branch_name || tender.location,
+      sector: tender.tender_activity_name || tender.sector,
+      status: tender.expired ? "Expired" : (tender.status || "Active"),
+      description: tender.tender_name || tender.description,
+      requirements: tender.requirements || "Check tender details",
+      contact: tender.contact || "Contact agency directly",
       highlighted: tender.highlighted,
       found_keywords: tender.found_keywords,
       reference_number: tender.reference_number,
-      tender_url: `https://tenders.etimad.sa/Tender/DetailsForVisitor?STenderId=${tender.tender_id_string}`,
+      tender_url: tender.tender_id_string ? 
+        `https://tenders.etimad.sa/Tender/DetailsForVisitor?STenderId=${tender.tender_id_string}` :
+        tender.tender_url,
       remaining_days: tender.remaining_days,
       submission_date: tender.submition_date ? 
         new Date(tender.submition_date as string).toLocaleDateString('en-CA') : 
-        'N/A'
+        tender.submission_date || 'N/A'
     }));
     
     return NextResponse.json({
