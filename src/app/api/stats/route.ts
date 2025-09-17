@@ -24,7 +24,7 @@ export async function GET() {
   // Try to fetch from Python API first
   const pythonStats = await fetchStatsFromPythonAPI();
   
-  if (pythonStats) {
+  if (pythonStats && pythonStats.totalTenders && pythonStats.topAgencies) {
     return NextResponse.json({
       totalTenders: pythonStats.totalTenders,
       activeTenders: pythonStats.activeTenders,

@@ -70,51 +70,46 @@ export async function GET(request: Request) {
   // Try to fetch from Python API first
   const pythonData = await fetchFromPythonAPI(searchParams);
   
-  if (pythonData) {
-    // Check if we have real data or mock data
-    if (pythonData.source === "mock") {
-      // Railway API is returning mock data, use it directly
+  if (pythonData && pythonData.tenders && pythonData.tenders.length > 0) {
+    // Check if we have real data from Python API (has proper structure)
+    const firstTender = pythonData.tenders[0];
+    const hasRealData = firstTender.tender_name || firstTender.agency_name || firstTender.reference_number;
+    
+    if (hasRealData) {
+      // Transform real Python API data to match frontend expectations
+      const transformedTenders = pythonData.tenders.map((tender: Record<string, unknown>) => ({
+        id: tender.id,
+        title: tender.tender_name || tender.title || "Untitled Tender",
+        entity: tender.agency_name || tender.entity || "Unknown Agency",
+        value: tender.financial_fees ? `${tender.financial_fees} SAR` : (tender.value || "N/A"),
+        deadline: tender.last_offer_presentation_date ? 
+          new Date(tender.last_offer_presentation_date as string).toLocaleDateString('en-CA') : 
+          (tender.deadline || 'N/A'),
+        location: tender.branch_name || tender.location || "N/A",
+        sector: tender.tender_activity_name || tender.sector || "N/A",
+        status: tender.expired ? "Expired" : (tender.status || "Active"),
+        description: tender.tender_name || tender.description || "No description available",
+        requirements: tender.requirements || "Check tender details",
+        contact: tender.contact || "Contact agency directly",
+        highlighted: tender.highlighted || false,
+        found_keywords: tender.found_keywords || "",
+        reference_number: tender.reference_number || "",
+        tender_url: tender.tender_id_string ? 
+          `https://tenders.etimad.sa/Tender/DetailsForVisitor?STenderId=${tender.tender_id_string}` :
+          (tender.tender_url || ""),
+        remaining_days: tender.remaining_days || 0,
+        submission_date: tender.submition_date ? 
+          new Date(tender.submition_date as string).toLocaleDateString('en-CA') : 
+          (tender.submission_date || 'N/A')
+      }));
+      
       return NextResponse.json({
-        tenders: pythonData.tenders,
+        tenders: transformedTenders,
         total: pythonData.total,
         lastUpdated: pythonData.lastUpdated,
-        source: "railway_mock"
+        source: "python"
       });
     }
-    
-    // Transform real Python API data to match frontend expectations
-    const transformedTenders = pythonData.tenders.map((tender: Record<string, unknown>) => ({
-      id: tender.id,
-      title: tender.tender_name || tender.title,
-      entity: tender.agency_name || tender.entity,
-      value: tender.financial_fees ? `${tender.financial_fees} SAR` : tender.value,
-      deadline: tender.last_offer_presentation_date ? 
-        new Date(tender.last_offer_presentation_date as string).toLocaleDateString('en-CA') : 
-        tender.deadline || 'N/A',
-      location: tender.branch_name || tender.location,
-      sector: tender.tender_activity_name || tender.sector,
-      status: tender.expired ? "Expired" : (tender.status || "Active"),
-      description: tender.tender_name || tender.description,
-      requirements: tender.requirements || "Check tender details",
-      contact: tender.contact || "Contact agency directly",
-      highlighted: tender.highlighted,
-      found_keywords: tender.found_keywords,
-      reference_number: tender.reference_number,
-      tender_url: tender.tender_id_string ? 
-        `https://tenders.etimad.sa/Tender/DetailsForVisitor?STenderId=${tender.tender_id_string}` :
-        tender.tender_url,
-      remaining_days: tender.remaining_days,
-      submission_date: tender.submition_date ? 
-        new Date(tender.submition_date as string).toLocaleDateString('en-CA') : 
-        tender.submission_date || 'N/A'
-    }));
-    
-    return NextResponse.json({
-      tenders: transformedTenders,
-      total: pythonData.total,
-      lastUpdated: pythonData.lastUpdated,
-      source: "python"
-    });
   }
   
   // Fallback to mock data if Python API is not available
