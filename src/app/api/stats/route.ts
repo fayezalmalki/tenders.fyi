@@ -24,7 +24,14 @@ export async function GET() {
   // Try to fetch from Python API first
   const pythonStats = await fetchStatsFromPythonAPI();
   
-  if (pythonStats && pythonStats.totalTenders && pythonStats.topAgencies) {
+  // Check if we have real stats data (not mock data)
+  const hasRealStats = pythonStats && 
+    pythonStats.totalTenders && 
+    pythonStats.topAgencies && 
+    pythonStats.totalTenders !== 500 && // Not the mock value
+    pythonStats.topAgencies[0]?.name !== "Ministry of Health"; // Not mock agency names
+  
+  if (hasRealStats) {
     return NextResponse.json({
       totalTenders: pythonStats.totalTenders,
       activeTenders: pythonStats.activeTenders,

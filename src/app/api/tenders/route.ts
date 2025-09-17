@@ -74,8 +74,9 @@ export async function GET(request: Request) {
     // Check if we have real data from Python API (has proper structure)
     const firstTender = pythonData.tenders[0];
     const hasRealData = firstTender.tender_name || firstTender.agency_name || firstTender.reference_number;
+    const hasValidValues = firstTender.value !== "0 SAR" && firstTender.deadline !== "N/A" && firstTender.title;
     
-    if (hasRealData) {
+    if (hasRealData && hasValidValues) {
       // Transform real Python API data to match frontend expectations
       const transformedTenders = pythonData.tenders.map((tender: Record<string, unknown>) => ({
         id: tender.id,
@@ -112,7 +113,9 @@ export async function GET(request: Request) {
     }
   }
   
-  // Fallback to mock data if Python API is not available
+  // Fallback to mock data if Python API is not available or returning bad data
+  console.log('Using mock data fallback - Python API not available or returning invalid data');
+  
   const search = searchParams.get('search');
   const sector = searchParams.get('sector');
   const location = searchParams.get('location');
